@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Red BEM – Wireframes (HDU 1–3)</title>
+<style>
+  :root{
+    --bg:#0f172a;         /* slate-900 */
+    --panel:#111827;      /* gray-900 */
+    --panel-2:#0b1220;    /* darker */
+    --text:#f8fafc;       /* slate-50 */
+    --muted:#94a3b8;      /* slate-400 */
+    --accent:#22d3ee;     /* cyan-400 */
+    --accent-2:#a78bfa;   /* violet-400 */
+    --ok:#10b981;         /* green-500 */
+    --warn:#f59e0b;       /* amber-500 */
+    --alert:#ef4444;      /* red-500 */
+    --card:#111827;
+    --border: rgba(148,163,184,.2);
+    --chip:#1f2937;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:linear-gradient(180deg, var(--bg), #0b1020);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    color:var(--text);
+  }
+  header{
+    position:sticky; top:0; z-index:10;
+    background:rgba(17,24,39,.7);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .max{max-width:1200px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:14px;}
+  .logo{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px;}
+  .logo-dot{width:10px;height:10px;border-radius:50%; background:var(--accent); box-shadow:0 0 20px var(--accent);}
+  nav{margin-left:auto; display:flex; gap:8px;}
+  .tab{padding:10px 14px; border:1px solid var(--border); border-radius:10px; background:transparent; color:var(--text); cursor:pointer;}
+  .tab.active{background:linear-gradient(180deg, #0e1a30, #0b1327); border-color:#334155; box-shadow: inset 0 0 0 1px rgba(255,255,255,.02);}
+  main{max-width:1200px; margin:28px auto; padding:0 20px;}
+  .screen{display:none;}
+  .screen.active{display:grid; grid-template-columns: 300px 1fr; gap:16px; align-items:start;}
+  .panel{background:linear-gradient(180deg, var(--panel), var(--panel-2)); border:1px solid var(--border); border-radius:14px; padding:16px;}
+  h2{margin:0 0 10px 0; font-size:18px; letter-spacing:.2px;}
+  .filters{display:grid; gap:10px;}
+  label{font-size:12px; color:var(--muted); display:block; margin-bottom:6px;}
+  select, input[type="date"]{width:100%; background:#0b1220; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px;}
+  .chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;}
+  .chip{font-size:12px; background:var(--chip); padding:6px 10px; border:1px solid var(--border); border-radius:999px;}
+  .actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;}
+  .btn{padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#0b1220; color:var(--text); cursor:pointer;}
+  .btn.primary{background:linear-gradient(180deg, #0a223a, #0a1b33); border-color:#1e293b;}
+  .grid{display:grid; gap:16px;}
+  .grid.cols-2{grid-template-columns: 1fr 1fr;}
+  .placeholder{
+    height:420px; border:1px dashed #334155; border-radius:14px;
+    background:repeating-linear-gradient(45deg, #0b1220, #0b1220 10px, #0c1422 10px, #0c1422 20px);
+    display:flex; align-items:center; justify-content:center; color:#94a3b8;
+    position:relative; overflow:hidden;
+  }
+  .legend{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px;}
+  .dot{width:10px; height:10px; border-radius:50%; display:inline-block;}
+  .dot.alert{background:var(--alert)}
+  .dot.warn{background:var(--warn)}
+  .dot.ok{background:var(--ok)}
+  .export{display:flex; justify-content:flex-end; margin-top:10px;}
+  /* Simple inline SVG chart styles */
+  .svg-wrap{height:420px; border:1px solid var(--border); border-radius:14px; background:#0b1220; padding:10px;}
+  .kpi{display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin-bottom:16px;}
+  .kpi .card{background:#0b1220; border:1px solid var(--border); border-radius:12px; padding:12px;}
+  .muted{color:var(--muted); font-size:12px;}
+  footer{max-width:1200px; margin:30px auto; padding:0 20px 30px; color:var(--muted); font-size:12px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="max">
+    <div class="logo">
+      <div class="logo-dot"></div>
+      Red BEM
+      <span class="muted">Wireframes HDU</span>
+    </div>
+    <nav>
+      <button class="tab active" data-target="hdu1">HDU 1 · Mapa</button>
+      <button class="tab" data-target="hdu2">HDU 2 · Tendencias</button>
+      <button class="tab" data-target="hdu3">HDU 3 · Casos</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HDU 1 -->
+  <section id="hdu1" class="screen active">
+    <aside class="panel">
+      <h2>Filtros</h2>
+      <div class="filters">
+        <div>
+          <label>Rango de fechas</label>
+          <input type="date" /> — <input type="date" />
+        </div>
+        <div>
+          <label>Región</label>
+          <select><option>Todas</option><option>Los Ríos</option><option>Aysén</option><option>La Araucanía</option></select>
+        </div>
+        <div>
+          <label>Comuna</label>
+          <select><option>Todas</option><option>Valdivia</option><option>Temuco</option><option>Coyhaique</option></select>
+        </div>
+        <div>
+          <label>Patología</label>
+          <select><option>Todas</option><option>Parvovirosis</option><option>Leptospirosis</option><option>Brucelosis</option></select>
+        </div>
+        <div>
+          <label>Especie</label>
+          <select><option>Todas</option><option>Perro</option><option>Gato</option></select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary">Aplicar filtros</button>
+        <button class="btn">Limpiar</button>
+      </div>
+      <div class="chips">
+        <span class="chip">2025-01-01 → 2025-08-11</span>
+        <span class="chip">Región: Los Ríos</span>
+        <span class="chip">Parvovirosis</span>
+        <span class="chip">Perro</span>
+      </div>
+    </aside>
+    <div class="grid">
+      <div class="panel">
+        <h2>Mapa de Vigilancia</h2>
+        <div class="placeholder">[ Mapa interactivo ]</div>
+        <div class="legend">
+          <span class="dot alert"></span><span class="muted">Alerta</span>
+          <span class="dot warn"></span><span class="muted">Prealerta</span>
+          <span class="dot ok"></span><span class="muted">Sin casos</span>
+        </div>
+        <div class="export"><button class="btn">Exportar CSV</button></div>
+      </div>
+      <div class="panel">
+        <h2>Resumen</h2>
+        <div class="kpi">
+          <div class="card"><div class="muted">Casos</div><div style="font-size:22px;font-weight:700;">1.284</div></div>
+          <div class="card"><div class="muted">Clínicas</div><div style="font-size:22px;font-weight:700;">38</div></div>
+          <div class="card"><div class="muted">Patologías</div><div style="font-size:22px;font-weight:700;">12</div></div>
+          <div class="card"><div class="muted">Última carga</div><div style="font-size:22px;font-weight:700;">hoy</div></div>
+        </div>
+        <div class="placeholder" style="height:220px;">[ Tabla de resultados filtrados ]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HDU 2 -->
+  <section id="hdu2" class="screen">
+    <aside class="panel">
+      <h2>Filtros</h2>
+      <div class="filters">
+        <div>
+          <label>Enfermedad</label>
+          <select><option>Parvovirosis</option><option>Leptospirosis</option><option>Brucelosis</option></select>
+        </div>
+        <div>
+          <label>Especie</label>
+          <select><option>Todas</option><option>Perro</option><option>Gato</option></select>
+        </div>
+        <div>
+          <label>Ubicación</label>
+          <select><option>Todas</option><option>Los Ríos</option><option>Aysén</option><option>La Araucanía</option></select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary">Aplicar filtros</button>
+        <button class="btn">Exportar CSV</button>
+      </div>
+    </aside>
+    <div class="grid">
+      <div class="panel">
+        <h2>Línea de tiempo de casos por enfermedad</h2>
+        <div class="svg-wrap">
+          <!-- Inline SVG sparkline style -->
+          <svg viewBox="0 0 800 280" width="100%" height="100%" role="img" aria-label="Series temporal">
+            <defs>
+              <linearGradient id="gradA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="800" height="280" fill="#0b1220" />
+            <!-- axes -->
+            <g stroke="#334155" stroke-width="1">
+              <line x1="50" y1="240" x2="770" y2="240" />
+              <line x1="50" y1="40" x2="50" y2="240" />
+            </g>
+            <!-- fake line -->
+            <polyline fill="url(#gradA)" stroke="#22d3ee" stroke-width="2"
+              points="50,200 100,210 150,205 200,180 250,170 300,160 350,140 400,150 450,130 500,120 550,150 600,110 650,90 700,95 770,70
+                      770,240 50,240 50,200" />
+            <!-- ticks -->
+            <g fill="#94a3b8" font-size="12">
+              <text x="50" y="260">Ene</text>
+              <text x="150" y="260">Mar</text>
+              <text x="250" y="260">May</text>
+              <text x="350" y="260">Jul</text>
+              <text x="450" y="260">Sep</text>
+              <text x="550" y="260">Nov</text>
+              <text x="700" y="260">Ene</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HDU 3 -->
+  <section id="hdu3" class="screen">
+    <aside class="panel">
+      <h2>Filtros</h2>
+      <div class="filters">
+        <div>
+          <label>Rango de fechas</label>
+          <input type="date" /> — <input type="date" />
+        </div>
+        <div>
+          <label>Región</label>
+          <select><option>Todas</option><option>Los Ríos</option><option>Aysén</option><option>La Araucanía</option></select>
+        </div>
+        <div>
+          <label>Comuna</label>
+          <select><option>Todas</option><option>Valdivia</option><option>Temuco</option><option>Osorno</option></select>
+        </div>
+        <div>
+          <label>Tipo de establecimiento</label>
+          <select><option>Todos</option><option>Clínica</option><option>Hospital</option><option>Consultorio</option></select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary">Aplicar filtros</button>
+        <button class="btn">Exportar CSV</button>
+      </div>
+    </aside>
+    <div class="grid cols-2">
+      <div class="panel">
+        <h2>Top 10 de patologías detectadas</h2>
+        <div class="placeholder">[ Barras horizontales ]</div>
+      </div>
+      <div class="panel">
+        <h2>Distribución por especies</h2>
+        <div class="placeholder">[ Gráfico donut ]</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Wireframe estático para validación visual. No contiene datos reales ni lógica funcional.
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const screens = document.querySelectorAll('.screen');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    screens.forEach(s=>s.classList.remove('active'));
+    document.getElementById(t.dataset.target).classList.add('active');
+  }));
+</script>
+</body>
+</html>
